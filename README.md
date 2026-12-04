@@ -18,9 +18,31 @@ The platform aims to simplify the process of publishing internship opportunities
 - Review and manage internship opportunities.
 
 ## Technologies
-- Frontend: To be determined.
-- Backend: To be determined.
-- Database: To be determined.
+- Backend: Python (Flask), served by Gunicorn.
+- Frontend: HTML templates (Jinja2).
+- Database: SQLite (stored in a Docker volume).
+- Deployment: Docker and Docker Compose.
+
+## Run with Docker
+Requirements: Docker Desktop (or Docker Engine with Compose).
+
+```bash
+git clone https://github.com/Internship-Opportunity-Platform/Internship-Opportunity-Platform.git
+cd Internship-Opportunity-Platform
+docker compose up -d --build
+```
+
+Open http://localhost:8000 in the browser.
+
+| Command | What it does |
+|---|---|
+| `docker compose ps` | Show the running container |
+| `docker compose logs -f` | Show the app logs |
+| `docker compose restart` | Restart the container (data stays) |
+| `docker compose down` | Stop and remove the container (data stays in the volume) |
+| `docker compose down -v` | Remove the container **and** delete all data |
+
+Only fake test data is used (e.g. Test Student 1). No real student data.
 
 ## Project Management
 The project uses Jira and the Scrum methodology to organize and track development tasks.

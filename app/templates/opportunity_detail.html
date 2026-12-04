@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ opp.title }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ opp.title }}</h2>
+  <p><strong>Company:</strong> {{ opp.company }}</p>
+  <p><strong>Description:</strong> {{ opp.description }}</p>
+  <p><strong>Requirements:</strong> {{ opp.requirements }}</p>
+  <p><strong>Location:</strong> {{ opp.location }}</p>
+  <p><strong>Duration:</strong> {{ opp.duration }}</p>
+  <p><strong>Deadline:</strong> {{ opp.deadline }}</p>
+  {% if expired %}
+    <p class="muted">The deadline for this opportunity has passed.</p>
+  {% else %}
+  <form method="post" action="{{ url_for('apply', opp_id=opp.id) }}" enctype="multipart/form-data">
+    <label>CV (PDF, max 5 MB) <input type="file" name="cv" accept="application/pdf" required></label>
+    <button type="submit">Apply</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

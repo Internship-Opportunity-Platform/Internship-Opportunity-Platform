@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Opportunities{% endblock %}
+{% block content %}
+<h2>Available Internship Opportunities</h2>
+{% for opp in opportunities %}
+<div class="card">
+  <h3><a href="{{ url_for('opportunity_detail', opp_id=opp.id) }}">{{ opp.title }}</a></h3>
+  <p><strong>{{ opp.company }}</strong> · {{ opp.location }} · {{ opp.duration }}</p>
+  <p>{{ opp.description }}</p>
+  <p class="muted">Requirements: {{ opp.requirements }} · Deadline: {{ opp.deadline }}</p>
+</div>
+{% else %}
+<div class="card">No opportunities available</div>
+{% endfor %}
+{% endblock %}

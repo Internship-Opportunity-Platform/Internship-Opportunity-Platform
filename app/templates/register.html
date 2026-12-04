@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Student Registration</h2>
+  <form method="post">
+    <label>Full name <input name="full_name" value="{{ form.full_name or '' }}" required></label>
+    <label>Email <input type="email" name="email" value="{{ form.email or '' }}" required></label>
+    <label>Password <input type="password" name="password" required></label>
+    <label>University <input name="university" value="{{ form.university or '' }}" required></label>
+    <label>Major <input name="major" value="{{ form.major or '' }}" required></label>
+    <button type="submit">Create account</button>
+  </form>
+</div>
+{% endblock %}

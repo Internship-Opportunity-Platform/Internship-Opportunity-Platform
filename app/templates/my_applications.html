@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}My Applications{% endblock %}
+{% block content %}
+<h2>My Applications</h2>
+<div class="card">
+{% if applications %}
+  <table>
+    <tr><th>Opportunity</th><th>Company</th><th>Applied on</th><th>Status</th></tr>
+    {% for a in applications %}
+    <tr><td>{{ a.title }}</td><td>{{ a.company }}</td><td>{{ a.applied_on }}</td>
+        <td><span class="status {{ a.status }}">{{ a.status }}</span></td></tr>
+    {% endfor %}
+  </table>
+{% else %}
+  <p>You have not applied to any opportunity yet.</p>
+{% endif %}
+</div>
+{% endblock %}
