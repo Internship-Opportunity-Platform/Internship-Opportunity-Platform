@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Monitor Applications{% endblock %}
+{% block content %}
+<h1>Monitor Applications</h1>
+<form method="get" class="card inline"><label for="filter">Filter status</label><select id="filter" name="status"><option value="">All statuses</option>{% for value in statuses %}<option {{ 'selected' if status == value }}>{{ value }}</option>{% endfor %}</select><button>Filter</button></form><div class="card table-wrap"><table><thead><tr><th>Student</th><th>Opportunity / Company</th><th>Date</th><th>Status</th><th>Update</th></tr></thead><tbody>{% for row in rows %}<tr><td>{{ row.full_name }}</td><td>{{ row.title }} / {{ row.company }}</td><td>{{ row.applied_on }}</td><td><span class="status {{ row.status }}">{{ row.status }}</span></td><td><form class="inline" method="post" action="{{ url_for('admin_application_status', application_id=row.id) }}"><input type="hidden" name="csrf_token" value="{{ session.csrf_token }}"><select name="status" aria-label="Status for application {{ row.id }}">{% for value in statuses %}<option {{ 'selected' if row.status == value }}>{{ value }}</option>{% endfor %}</select><button>Save</button></form></td></tr>{% else %}<tr><td colspan="5">No applications found.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}
