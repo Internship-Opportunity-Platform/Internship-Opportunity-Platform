@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Internship Platform{% endblock %}</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f4f6f9; color: #1f2933; }
+    header { background: #1f4e79; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; }
+    header a { color: #fff; margin-left: 16px; text-decoration: none; }
+    main { max-width: 760px; margin: 24px auto; padding: 0 16px; }
+    .card { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .flash { background: #fff4d6; border: 1px solid #f0d58c; padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    button { margin-top: 16px; background: #1f4e79; color: #fff; border: 0; padding: 10px 18px; border-radius: 6px; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e3e7ed; }
+    .status { padding: 3px 10px; border-radius: 12px; font-size: 13px; background: #e3e7ed; }
+    .Accepted { background: #d4f4dd; } .Rejected { background: #fbd9d9; } .Pending { background: #fff1c7; }
+    .muted { color: #6b7785; }
+  </style>
+</head>
+<body>
+<header>
+  <strong>Internship Opportunity Platform</strong>
+  <nav>
+    {% if session.student_id %}
+      <a href="{{ url_for('opportunities') }}">Opportunities</a>
+      <a href="{{ url_for('my_applications') }}">My Applications</a>
+      <a href="{{ url_for('logout') }}">Log out</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Log in</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% for message in get_flashed_messages() %}<div class="flash">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
