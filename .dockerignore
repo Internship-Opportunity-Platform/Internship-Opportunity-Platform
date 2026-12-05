@@ -4,3 +4,5 @@
 app/data
 docs
 *.md
+
+.env

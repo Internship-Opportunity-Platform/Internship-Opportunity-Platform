@@ -49,8 +49,38 @@ The project uses Jira and the Scrum methodology to organize and track developmen
 
 ## Admin Module (Member 3)
 
-Includes dashboard, student activation/search, company records, application status management, and CSV reports. See [Arabic analysis and acceptance criteria](docs/admin-module.md).
+Includes dashboard, student activation/search, company records, application status management, and CSV reports. See [Admin module analysis and acceptance criteria](docs/admin-module.md).
 
 Set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and a random `SECRET_KEY` in your environment (or an untracked `.env` for Compose), then rebuild with `docker compose up -d --build`. Visit `/admin/login`. No administrator credentials are enabled by default. Local run: install requirements, export the same variables, then run `python app/app.py`.
 
 Only synthetic data should be used. Company management covers records and activation; representative login is outside this module.
+
+
+### Administrator login with Docker
+
+Before starting Docker Compose, copy the example configuration:
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` next to `compose.yaml` and replace the example values:
+
+```dotenv
+ADMIN_EMAIL=admin@example.test
+ADMIN_PASSWORD=Replace-With-A-Strong-Demo-Password
+SECRET_KEY=Replace-With-A-Long-Random-Secret
+```
+
+Use a strong demonstration password. Generate a random secret with `openssl rand -hex 32` and use the result for `SECRET_KEY`. Keep `.env` local; it is excluded from Git and the Docker build context.
+
+Start Docker Desktop, then run:
+
+```bash
+docker compose up -d --build
+docker compose ps
+```
+
+Open http://localhost:8000/admin/login and sign in using the `ADMIN_EMAIL` and `ADMIN_PASSWORD` values from `.env`. This Docker configuration uses port 8000, independently of a local Flask process on port 5001. Administrator access stays disabled when the credentials are not configured.
+
+The database and uploaded files are created locally in the Docker volume. Do not commit `app/data/`, `.env`, or `__pycache__/` directories. To stop the application while keeping its data, run `docker compose down`.
