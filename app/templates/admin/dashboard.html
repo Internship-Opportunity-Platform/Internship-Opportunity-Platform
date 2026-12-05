@@ -2,5 +2,5 @@
 {% block title %}Admin Dashboard{% endblock %}
 {% block content %}
 <h1>Admin Dashboard</h1>
-<p class="muted">Training Office · Platform overview</p><div class="metrics">{% for name, count in counts.items() %}<div class="card"><h2>{{ name|title }}</h2><p class="metric">{{ count }}</p><a href="{{ url_for('admin_applications' if name == 'opportunities' else 'admin_' ~ name) }}">{{ 'View applications' if name == 'opportunities' else 'View ' ~ name }}</a></div>{% endfor %}</div><div class="card"><h2>Application status</h2>{% for row in statuses %}<p><span class="status {{ row.status }}">{{ row.status }}</span> {{ row.total }}</p>{% else %}<p>No applications yet.</p>{% endfor %}</div>
+<p class="muted">Training Office · Platform overview</p><div class="metrics">{% for name, count in counts.items() %}<div class="card"><h2>{{ name|title }}</h2><p class="metric">{{ count }}</p>{% if name != "opportunities" %}<a href="{{ url_for('admin_' ~ name) }}">View {{ name }}</a>{% endif %}</div>{% endfor %}</div><div class="card"><h2>Application status</h2>{% for row in statuses %}<p><span class="status {{ row.status }}">{{ row.status }}</span> {{ row.total }}</p>{% else %}<p>No applications yet.</p>{% endfor %}</div>
 {% endblock %}
