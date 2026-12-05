@@ -19,19 +19,35 @@
     .status { padding: 3px 10px; border-radius: 12px; font-size: 13px; background: #e3e7ed; }
     .Accepted { background: #d4f4dd; } .Rejected { background: #fbd9d9; } .Pending { background: #fff1c7; }
     .muted { color: #6b7785; }
+    main { max-width: 1100px; }
+    select { padding: 8px; font-size: 1rem; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+    .metric { font-size: 2rem; font-weight: bold; margin: 12px 0; }
+    .table-wrap { overflow-x: auto; }
+    .inline { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .inline button { margin-top: 0; }
+    @media(max-width: 700px) { header { display: block; } nav { display:flex; flex-wrap:wrap; gap:12px; margin-top:12px; } header a { margin-left:0; } }
   </style>
 </head>
 <body>
 <header>
   <strong>Internship Opportunity Platform</strong>
   <nav>
-    {% if session.student_id %}
+    {% if session.admin %}
+      <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('admin_students') }}">Students</a>
+      <a href="{{ url_for('admin_companies') }}">Companies</a>
+      <a href="{{ url_for('admin_applications') }}">Applications</a>
+      <a href="{{ url_for('admin_reports') }}">Reports</a>
+      <a href="{{ url_for('logout') }}">Log out</a>
+    {% elif session.student_id %}
       <a href="{{ url_for('opportunities') }}">Opportunities</a>
       <a href="{{ url_for('my_applications') }}">My Applications</a>
       <a href="{{ url_for('logout') }}">Log out</a>
     {% else %}
       <a href="{{ url_for('login') }}">Log in</a>
       <a href="{{ url_for('register') }}">Register</a>
+      <a href="{{ url_for('admin_login') }}">Admin</a>
     {% endif %}
   </nav>
 </header>

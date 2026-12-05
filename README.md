@@ -46,3 +46,11 @@ Only fake test data is used (e.g. Test Student 1). No real student data.
 
 ## Project Management
 The project uses Jira and the Scrum methodology to organize and track development tasks.
+
+## Admin Module (Member 3)
+
+Includes dashboard, student activation/search, company records, application status management, and CSV reports. See [Arabic analysis and acceptance criteria](docs/admin-module.md).
+
+Set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and a random `SECRET_KEY` in your environment (or an untracked `.env` for Compose), then rebuild with `docker compose up -d --build`. Visit `/admin/login`. No administrator credentials are enabled by default. Local run: install requirements, export the same variables, then run `python app/app.py`.
+
+Only synthetic data should be used. Company management covers records and activation; representative login is outside this module.
