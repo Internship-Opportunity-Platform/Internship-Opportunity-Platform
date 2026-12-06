@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Applications - IOP-6</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body {
+            background-color: #f4f1ea;
+            padding: 35px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .dashboard {
+            width: 950px;
+            background: #ffffff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(27, 67, 50, 0.12);
+        }
+        .top-bar {
+            background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+            color: #f4f1ea;
+            padding: 28px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .top-bar h2 { color: #e9c46a; font-size: 23px; margin-bottom: 5px; }
+        .top-bar p { font-size: 13px; opacity: 0.9; }
+        .nav-btns a {
+            background: linear-gradient(90deg, #d4a373 0%, #e07a5f 100%);
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+        .table-area { padding: 30px 35px; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th {
+            background-color: #faf9f6;
+            color: #1b4332;
+            padding: 14px;
+            font-size: 13px;
+            border-bottom: 2px solid #d8e2dc;
+        }
+        td {
+            padding: 15px 14px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+            color: #333;
+        }
+        tr:hover { background-color: #faf9f6; }
+        .status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .pending { background: #fff3cd; color: #856404; }
+        .accepted { background: #d4edda; color: #155724; }
+        .rejected { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+    <div class="top-bar">
+        <div>
+            <h2>Student Applications</h2>
+            <p>Review candidates applying for your published internships</p>
+        </div>
+        <div class="nav-btns">
+            <a href="create_internship.html">+ New Internship</a>
+            <a href="edit_internship.html">Edit Opportunity</a>
+        </div>
+    </div>
+
+    <div class="table-area">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Email & Phone</th>
+                    <th>Internship Title</th>
+                    <th>Qualifications / Skills</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Sara Mansour</strong></td>
+                    <td>sara.m@university.edu<br><small>+963 944 112 233</small></td>
+                    <td>Frontend Web Developer</td>
+                    <td>HTML, CSS, JS, Git - 4th Year IT</td>
+                    <td><span class="status pending">Pending Review</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Ahmad Khoury</strong></td>
+                    <td>ahmad.k@university.edu<br><small>+963 933 445 566</small></td>
+                    <td>Backend Laravel Intern</td>
+                    <td>PHP, Laravel, MySQL - 3rd Year IT</td>
+                    <td><span class="status accepted">Shortlisted</span></td>
+                    </tr>
+                <tr>
+                    <td><strong>Lina Darwish</strong></td>
+                    <td>lina.d@university.edu<br><small>+963 955 778 899</small></td>
+                    <td>Frontend Web Developer</td>
+                    <td>UI/UX Design, CSS3 - 3rd Year IT</td>
+                    <td><span class="status rejected">Not Selected</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

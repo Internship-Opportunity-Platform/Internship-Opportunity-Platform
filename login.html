@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Login - IOP-4</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body {
+            background-color: #f4f1ea;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .login-card {
+            width: 420px;
+            background: #ffffff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(27, 67, 50, 0.12);
+        }
+        .top-header {
+            background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+            color: #f4f1ea;
+            padding: 32px 25px;
+            text-align: center;
+        }
+        .top-header h2 { color: #e9c46a; font-size: 24px; margin-bottom: 8px; }
+        .top-header p { font-size: 13px; opacity: 0.9; }
+        .form-body { padding: 35px 30px; }
+        .input-box { margin-bottom: 18px; }
+        .input-box label { display: block; font-size: 13px; font-weight: 600; color: #2d6a4f; margin-bottom: 6px; }
+        .input-box input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #d8e2dc;
+            border-radius: 10px;
+            background-color: #faf9f6;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .input-box input:focus {
+            outline: none;
+            border-color: #d4a373;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.2);
+        }
+        .login-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(90deg, #d4a373 0%, #e07a5f 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+            transition: 0.3s;
+        }
+        .login-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+        .footer-link { text-align: center; margin-top: 18px; font-size: 13px; color: #555; }
+        .footer-link a { color: #1b4332; font-weight: bold; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="login-card">
+    <div class="top-header">
+        <h2>Welcome Back</h2>
+        <p>Sign in to manage your company internships</p>
+    </div>
+    <div class="form-body">
+        <form id="companyLoginForm">
+            <div class="input-box">
+                <label>Official Email *</label>
+                <input type="email" id="email" placeholder="hr@company.com" required>
+            </div>
+            <div class="input-box">
+                <label>Password *</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="login-btn">Sign In</button>
+        </form>
+        <div class="footer-link">
+            Don't have an account? <a href="register.html">Register here</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('companyLoginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Company login successful!');
+    });
+</script>
+
+</body>
+</html>

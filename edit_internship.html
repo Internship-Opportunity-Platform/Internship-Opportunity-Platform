@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Internship Opportunity - IOP-5</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body {
+            background-color: #f4f1ea;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 25px;
+        }
+        .container {
+            width: 650px;
+            background: #ffffff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(27, 67, 50, 0.12);
+        }
+        .header {
+            background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+            color: #f4f1ea;
+            padding: 28px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h2 { color: #e9c46a; font-size: 22px; margin-bottom: 4px; }
+        .header p { font-size: 13px; opacity: 0.9; }
+        .badge { background: rgba(233, 196, 106, 0.2); color: #e9c46a; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+        .form-content { padding: 32px 35px; }
+        .row { display: flex; gap: 15px; }
+        .col { flex: 1; }
+        .input-box { margin-bottom: 16px; }
+        .input-box label { display: block; font-size: 13px; font-weight: 600; color: #2d6a4f; margin-bottom: 6px; }
+        .input-box input, .input-box textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #d8e2dc;
+            border-radius: 10px;
+            background-color: #faf9f6;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .input-box input:focus, .input-box textarea:focus {
+            outline: none;
+            border-color: #d4a373;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.2);
+        }
+        .btn-group { display: flex; gap: 12px; margin-top: 10px; }
+        .save-btn {
+            flex: 2;
+            padding: 13px;
+            background: linear-gradient(90deg, #d4a373 0%, #e07a5f 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .cancel-btn {
+            flex: 1;
+            padding: 13px;
+            background: #e9ecef;
+            color: #1b4332;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+        .save-btn:hover { opacity: 0.92; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div>
+            <h2>Edit Internship Details</h2>
+            <p>Update the published opportunity information</p>
+        </div>
+        <span class="badge">Editing Mode</span>
+    </div>
+    <div class="form-content">
+        <form id="editInternshipForm">
+            <div class="input-box">
+                <label>Internship Title *</label>
+                <input type="text" id="title" value="Frontend Web Developer Intern" required>
+            </div>
+            <div class="row">
+                <div class="col input-box">
+                    <label>Location *</label>
+                    <input type="text" id="location" value="Damascus / Hybrid" required>
+                </div>
+                <div class="col input-box">
+                    <label>Duration *</label>
+                    <input type="text" id="duration" value="3 Months" required></div>
+            </div>
+            <div class="input-box">
+                <label>Description *</label>
+                <textarea id="description" rows="3" required>Assist the web development team in building responsive interfaces using HTML, CSS, and JavaScript.</textarea>
+            </div>
+            <div class="input-box">
+                <label>Requirements *</label>
+                <textarea id="requirements" rows="3" required>3rd or 4th year IT student, basic knowledge of Git and web technologies.</textarea>
+            </div>
+            <div class="btn-group">
+                <a href="applications.html" class="cancel-btn">Cancel</a>
+                <button type="submit" class="save-btn">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('editInternshipForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Internship details updated successfully!');
+    });
+</script>
+
+</body>
+</html>

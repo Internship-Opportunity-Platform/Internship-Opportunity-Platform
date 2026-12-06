@@ -1,0 +1,113 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Registration - IOP-3</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body {
+            background-color: #f4f1ea;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .wrapper {
+            display: flex;
+            width: 850px;
+            background: #ffffff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(27, 67, 50, 0.12);
+        }
+        .side-banner {
+            width: 40%;
+            background: linear-gradient(145deg, #1b4332 0%, #2d6a4f 100%);
+            color: #f4f1ea;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .side-banner h1 { font-size: 26px; margin-bottom: 15px; color: #e9c46a; }
+        .side-banner p { font-size: 14px; line-height: 1.6; opacity: 0.9; }
+        .form-area { width: 60%; padding: 40px; }
+        .form-area h2 { color: #1b4332; margin-bottom: 22px; font-size: 22px; }
+        .input-box { margin-bottom: 16px; }
+        .input-box label { display: block; font-size: 13px; font-weight: 600; color: #2d6a4f; margin-bottom: 6px; }
+        .input-box input, .input-box textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid #d8e2dc;
+            border-radius: 10px;
+            background-color: #faf9f6;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .input-box input:focus, .input-box textarea:focus {
+            outline: none;
+            border-color: #d4a373;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.2);
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(90deg, #d4a373 0%, #e07a5f 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.3s;
+        }
+        .submit-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="side-banner">
+        <h1>Partner With Us</h1>
+        <p>Create your company profile to publish internship opportunities and connect with talented students.</p>
+    </div>
+    <div class="form-area">
+        <h2>Company Registration</h2>
+        <form id="companyRegisterForm">
+            <div class="input-box">
+                <label>Company Name *</label>
+                <input type="text" id="name" placeholder="e.g. TechNova Solutions" required>
+            </div>
+            <div class="input-box">
+                <label>Official Email *</label>
+                <input type="email" id="email" placeholder="hr@company.com" required>
+            </div>
+            <div class="input-box">
+                <label>Password *</label>
+                <input type="password" id="password" placeholder="Create a strong password" minlength="6" required>
+            </div>
+            <div class="input-box">
+                <label>Contact Phone</label>
+                <input type="text" id="phone" placeholder="+963 ...">
+            </div>
+            <div class="input-box">
+                <label>Company Overview</label>
+                <textarea id="description" rows="2" placeholder="Tell students about your field..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Create Account</button>
+        </form>
+    </div>
+</div>
+<script>
+    document.getElementById('companyRegisterForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Company registration form submitted successfully!');
+    });
+</script>
+
+</body>
+</html>
