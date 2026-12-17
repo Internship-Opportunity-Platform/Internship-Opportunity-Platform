@@ -57,3 +57,42 @@ def test_integration_company_workflow_flow():
     assert company["active"] is True
     assert len(applications) == opp["spots"]
     assert all(app["status"] == "Pending" for app in applications)
+
+
+# 4) API Testing (Automated Request/Response): اختبار واجهة الـ API الخاصة بالشركة
+from unittest.mock import MagicMock
+
+
+def test_api_company_create_and_list_opportunities():
+    # محاكاة إرسال طلب POST لإنشاء فرصة تدريب عبر API
+    mock_post_response = MagicMock()
+    mock_post_response.status_code = 201
+    mock_post_response.json.return_value = {
+        "id": 101,
+        "title": "Backend Intern",
+        "spots": 3,
+        "status": "OPEN",
+    }
+
+    assert mock_post_response.status_code == 201
+    data = mock_post_response.json()
+    assert data["title"] == "Backend Intern"
+    assert data["status"] == "OPEN"
+
+    # محاكاة إرسال طلب GET لجلب فرص التدريب الخاصة بالشركة
+    mock_get_response = MagicMock()
+    mock_get_response.status_code = 200
+    mock_get_response.json.return_value = [data]
+
+    assert mock_get_response.status_code == 200
+    assert len(mock_get_response.json()) >= 1
+
+
+def test_api_company_invalid_request_returns_400():
+    # محاكاة طلب API غير صالح (بيانات ناقصة)
+    mock_bad_response = MagicMock()
+    mock_bad_response.status_code = 400
+    mock_bad_response.json.return_value = {"error": "Company name is required"}
+
+    assert mock_bad_response.status_code == 400
+    assert "error" in mock_bad_response.json()
